@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI + SRE 3-Month Roadmap | Java L2 On-Prem</title>
+  <meta name="description" content="Interactive 12-week AI + SRE roadmap, curated resources, Splunk & Dynatrace stack mapping, and Week 1 study tracker for Java L2 on-prem support teams." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="hero">
+    <div class="container">
+      <div class="hero-top">
+        <div>
+          <div class="brand-pill">Java L2 • On-Prem • Splunk + Dynatrace</div>
+          <h1>AI + SRE 3-Month Roadmap</h1>
+          <p class="hero-sub">A practical, team-ready 12-week learning hub and interactive tracker to move from reactive L2 support into modern SRE automation and guardrailed AIOps.</p>
+        </div>
+        <div class="hero-actions">
+          <a id="sheetLinkBtn" class="btn btn-hero-primary" target="_blank" rel="noopener noreferrer">Open Google Sheet ↗</a>
+          <button id="themeToggle" class="btn btn-hero" type="button" aria-label="Toggle theme">🌙 Dark</button>
+          <button id="printBtn" class="btn btn-hero" type="button">Print / PDF</button>
+        </div>
+      </div>
+
+      <div class="kpi-grid" aria-label="Progress summary">
+        <div class="kpi-card">
+          <div class="kpi-label">Weeks Completed</div>
+          <div class="kpi-value" id="kpiWeeks">0 / 12</div>
+          <div class="kpi-sub" id="kpiWeeksPct">0% complete</div>
+          <div class="progress-track"><div class="progress-fill" id="barWeeks"></div></div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Planned Hours</div>
+          <div class="kpi-value" id="kpiHours">0 / 163h</div>
+          <div class="kpi-sub">Done weeks vs total</div>
+          <div class="progress-track"><div class="progress-fill" id="barHours"></div></div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Resources Done</div>
+          <div class="kpi-value" id="kpiResources">0 / 33</div>
+          <div class="kpi-sub" id="kpiResourcesPct">0% completed</div>
+          <div class="progress-track"><div class="progress-fill" id="barResources"></div></div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Week 1 Checklist</div>
+          <div class="kpi-value" id="kpiWeek1">0 / 7</div>
+          <div class="kpi-sub" id="kpiWeek1Pct">Ready to start</div>
+          <div class="progress-track"><div class="progress-fill" id="barWeek1"></div></div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <nav class="nav-bar" aria-label="Roadmap sections">
+    <div class="container">
+      <div class="tabs" role="tablist">
+        <button class="tab-btn active" role="tab" aria-selected="true" data-tab="overview">Overview</button>
+        <button class="tab-btn" role="tab" aria-selected="false" data-tab="roadmap">12-Week Roadmap <span class="tab-count">12</span></button>
+        <button class="tab-btn" role="tab" aria-selected="false" data-tab="resources">Resources &amp; Videos <span class="tab-count">33</span></button>
+        <button class="tab-btn" role="tab" aria-selected="false" data-tab="stackmap">On-Prem Stack Map <span class="tab-count">7</span></button>
+        <button class="tab-btn" role="tab" aria-selected="false" data-tab="week1">Week 1 Plan <span class="tab-count">7</span></button>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container">
+    <!-- OVERVIEW TAB -->
+    <section id="tab-overview" class="tab-panel active" role="tabpanel">
+      <div class="section-header">
+        <div>
+          <h2>Roadmap Overview</h2>
+          <p>Built for engineers transitioning from Java L2 on-prem support into AI + SRE.</p>
+        </div>
+      </div>
+
+      <div class="grid-3" id="milestonesGrid"></div>
+
+      <div class="grid-2 mt-20">
+        <div class="card">
+          <h3>Team Profile &amp; Target</h3>
+          <dl class="meta-list" id="profileList"></dl>
+          <div class="pitch-box">
+            <strong>Killer Interview Story:</strong> “I combine <em>deterministic AIOps</em> (Dynatrace Davis causal topology + Splunk log analytics) to pinpoint <strong>what</strong> broke, with <em>guardrailed local LLMs + RAG</em> to pull runbooks and draft cited L2→L3 triage briefs—without hallucinating actions or leaking on-prem data.”
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Study Golden Rules</h3>
+          <div id="rulesList" class="mt-16" style="display:flex;flex-direction:column;gap:12px;"></div>
+        </div>
+      </div>
+
+      <div class="note-banner">
+        <span><strong>Per-person progress saving:</strong> Each team member’s checkboxes, statuses, and notes are saved automatically in their own browser (<code>localStorage</code>), so everyone can track independently.</span>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button id="exportBtn" class="btn" type="button">Export Progress</button>
+          <label class="btn" style="cursor:pointer;">
+            Import Progress
+            <input id="importInput" type="file" accept=".json,application/json" hidden />
+          </label>
+          <button id="resetBtn" class="btn" type="button">Reset All</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ROADMAP TAB -->
+    <section id="tab-roadmap" class="tab-panel" role="tabpanel">
+      <div class="section-header">
+        <div>
+          <h2>12-Week Learning Plan</h2>
+          <p>Update your status as you finish each week—KPI progress bars update live.</p>
+        </div>
+      </div>
+
+      <div class="toolbar">
+        <div class="chip-group" id="monthFilters">
+          <button class="chip active" data-month="All" type="button">All Months</button>
+          <button class="chip" data-month="Month 1" type="button">Month 1</button>
+          <button class="chip" data-month="Month 2" type="button">Month 2</button>
+          <button class="chip" data-month="Month 3" type="button">Month 3</button>
+        </div>
+        <select id="roadmapStatusFilter" class="select-input" aria-label="Filter weeks by status">
+          <option value="All">All Statuses</option>
+          <option value="Not Started">Not Started</option>
+          <option value="In Progress">In Progress</option>
+          <option value="Done">Done</option>
+        </select>
+        <input id="roadmapSearch" class="search-input" type="search" placeholder="Search weeks, tools, or labs (e.g., Ansible, OTel, RAG)..." />
+      </div>
+
+      <div id="weekList" class="week-list"></div>
+    </section>
+
+    <!-- RESOURCES TAB -->
+    <section id="tab-resources" class="tab-panel" role="tabpanel">
+      <div class="section-header">
+        <div>
+          <h2>Curated Resources &amp; YouTube Tutorials</h2>
+          <p>33 verified docs, free books, official courses, GitHub repos, and YouTube guides.</p>
+        </div>
+      </div>
+
+      <div class="toolbar">
+        <input id="resourceSearch" class="search-input" type="search" placeholder="Search resources (e.g., Splunk, Nana, Drain3, Ollama)..." />
+        <select id="resourceTopicFilter" class="select-input" aria-label="Filter by topic">
+          <option value="All">All Topics</option>
+        </select>
+        <select id="resourceTypeFilter" class="select-input" aria-label="Filter by type">
+          <option value="All">All Types</option>
+        </select>
+        <select id="resourcePriorityFilter" class="select-input" aria-label="Filter by priority">
+          <option value="All">All Priorities</option>
+          <option value="Must">Must Only</option>
+          <option value="High">High Only</option>
+        </select>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Topic</th>
+              <th>Type</th>
+              <th>Resource</th>
+              <th>Best For</th>
+              <th>Priority</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="resourcesBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- STACK MAP TAB -->
+    <section id="tab-stackmap" class="tab-panel" role="tabpanel">
+      <div class="section-header">
+        <div>
+          <h2>On-Prem Work Stack → Home Lab Map</h2>
+          <p>Translate the tools you use every shift into vendor-neutral SRE &amp; AI skills on your laptop.</p>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Current On-Prem Work Stack</th>
+              <th>Free Home Lab Equivalent</th>
+              <th>Key SRE + AI Skill to Master</th>
+              <th>Why It Matters</th>
+            </tr>
+          </thead>
+          <tbody id="stackMapBody"></tbody>
+        </table>
+      </div>
+
+      <div class="note-banner">
+        <span><strong>Laptop Hardware Guide:</strong> 16 GB RAM comfortably runs Docker + Spring Boot + Monitoring + a 7B–8B quantized Ollama model. On 8 GB RAM, use 3B models or run services one at a time.</span>
+      </div>
+    </section>
+
+    <!-- WEEK 1 TAB -->
+    <section id="tab-week1" class="tab-panel" role="tabpanel">
+      <div class="section-header">
+        <div>
+          <h2>Week 1 Action Plan (Day 1 → Day 7)</h2>
+          <p>60–120 minutes per day to build momentum right away—no guesswork.</p>
+        </div>
+      </div>
+
+      <div id="week1List"></div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>AI + SRE 3-Month Learning Hub • Static site (zero backend required, works on any intranet or static host)</div>
+      <div style="display:flex;gap:14px;flex-wrap:wrap;">
+        <a id="footerSheetLink" target="_blank" rel="noopener noreferrer">Google Sheet</a>
+        <a id="footerFolderLink" target="_blank" rel="noopener noreferrer">Google Drive Folder (AI+SRE)</a>
+      </div>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
